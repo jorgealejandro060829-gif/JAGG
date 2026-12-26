@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turnos de barbería</title>
+<style>:root{color-scheme:dark;--bg:#000;--card:#111;--ink:#f5f0e1;--soft:#b9ae8c;--line:#4a3d18;--head:#000;--oro:#d4af37;--accion:#d4af37;--sobre:#000;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}main{max-width:30rem;margin:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem}header{background:var(--head);color:#fff;border-radius:14px;border-bottom:4px solid var(--oro);padding:1.5rem 1.25rem;text-align:center}h1{margin:0;font:600 1.9rem/1.2 system-ui,sans-serif;letter-spacing:.03em}header p{margin:.35rem 0 0;color:#e7d3a6}.m{max-width:85%;padding:.65rem .9rem;border-radius:4px 14px 14px 14px;background:var(--card);border:1px solid var(--line);white-space:pre-line;align-self:flex-start}.yo{align-self:flex-end;background:var(--accion);color:var(--sobre);border-color:var(--accion);border-radius:14px 4px 14px 14px}#op{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;margin-top:.5rem}button,input,a.b{font:inherit;font-weight:600;padding:.75rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;text-decoration:none;cursor:pointer;min-width:0}button:hover,button:focus-visible{border-color:var(--oro);outline:2px solid var(--oro)}a.b{background:var(--accion);color:var(--sobre)}input,a.b{grid-column:1/-1}button:disabled{text-decoration:line-through;opacity:.45;cursor:default;outline:0}details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}header{border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:-6px;border-radius:4px;padding:1.6rem 1rem}h1{font:600 2.4rem/1.1 Georgia,serif;color:var(--oro)}h1 small{display:block;font:400 1rem/1.4 system-ui,sans-serif;color:var(--ink);margin-bottom:.3rem}header p{color:var(--soft);border-top:1px solid var(--line);padding-top:.5rem;margin-top:.8rem}summary,th{color:var(--oro)}table{width:100%;border-collapse:collapse;margin:.6rem 0}th,td{text-align:left;padding:.45rem 0;border-bottom:1px solid var(--line)}th+th,td+td{text-align:right}button.serv{grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;text-align:left}.serv span+span{color:var(--oro);white-space:nowrap}h1{font-family:"Noto Serif",Georgia,serif;text-transform:uppercase;letter-spacing:.06em;font-weight:700}h1 small{font:italic 1.5rem/1.3 "Dancing Script",cursive;text-transform:none;letter-spacing:0}summary,th{font:700 1.15rem/1.4 Georgia,serif}td{font-family:sans-serif-condensed,"Roboto Condensed",system-ui,sans-serif}address{background:var(--oro);color:#000;border-radius:8px;padding:.9rem 1rem;text-align:center;font-style:normal}address strong{display:block;font:700 1.45rem/1.3 Georgia,serif}address a{display:block;margin-top:.5rem;color:#000;font-size:.95rem}.flujo address,.flujo details,.flujo header p{display:none}.flujo header{padding:.6rem}.flujo h1{font-size:1.5rem}.flujo h1 small{display:none}.ojo{border:2px solid #ff5a4f;background:#2a0805;color:#fff;border-radius:8px;padding:.9rem;text-align:center;font-weight:700;font-size:1.15rem}.ojo b{display:block;color:var(--oro);font-size:1.5rem}</style>
+</head>
+<body>
+<main>
+<header><h1><small>Barbería</small>JAGG Style</h1><p>Reserva tu turno</p></header>
+<address>Nuestra dirección<strong>Loynaz 408</strong>entre Santa Teresa y Libertad<a href="https://wa.me/5350890698?text=Hola%2C%20tengo%20una%20duda" target="_blank" rel="noopener">¿Cualquier duda? Escríbeme para preguntar</a></address>
+<details open><summary>Servicios y horario</summary><table><tr><th>Servicio</th><th>Precio</th></tr><tr><td>Pelado</td><td>500 CUP</td></tr><tr><td>Barba</td><td>200 CUP</td></tr><tr><td>Cejas</td><td>100 CUP</td></tr></table><table><tr><th>Lunes a sábado</th><th></th></tr><tr><td>Mañana</td><td>9:00 a 12:00</td></tr><tr><td>Tarde</td><td>2:00 a 5:00 pm</td></tr></table></details>
+<div id="chat" style="display:contents" aria-live="polite"></div>
+<div id="op"></div>
+</main>
+<script>
+// ===== LO QUE SE ACTUALIZA =====
+const NUMERO="5350890698";
+const OCUPADOS=[ // ej. "2026-12-26 10:00", "2026-12-26 2:00 pm",
+];
+const BLOQUEADOS=[ // días completos, ej. "2026-12-25",
+];
+// ===============================
+const SERVICIOS={"Pelado":500,"Barba":200,"Cejas":100,"Pelado y barba":700,"Pelado y cejas":600,"Pelado, barba y cejas":800};
+const HORAS=["9:00","10:00","11:00","12:00","2:00 pm","3:00 pm","4:00 pm","5:00 pm"];
+const chat=document.getElementById("chat"),op=document.getElementById("op");
+function msg(t,yo){const d=document.createElement("div");d.className="m"+(yo?" yo":"");d.textContent=t;chat.append(d)}
+function boton(t,fn){const b=document.createElement("button");b.textContent=t;b.onclick=fn;op.append(b);return b}
+function paso(pregunta,atras){document.body.classList.toggle("flujo",!!atras);chat.textContent="";op.textContent="";msg(pregunta);window.scrollTo(0,0);if(atras)setTimeout(()=>boton("Volver",atras))}
+function enlace(texto,mensaje){const a=document.createElement("a");a.className="b";a.textContent=texto;a.target="_blank";a.rel="noopener";a.href="https://wa.me/"+NUMERO+"?text="+encodeURIComponent(mensaje);op.append(a)}
+function libre(iso,h){const [n,m]=h.split(":").map(x=>parseInt(x));const f=new Date(iso+"T00:00");f.setHours(h.includes("pm")&&n<12?n+12:n,m);return f>new Date()&&!BLOQUEADOS.includes(iso)&&!OCUPADOS.includes(iso+" "+h)}
+function dias(){const r=[];for(let i=0;r.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;r.push({iso:[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-"),t:d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"short"})})}return r}
+function inicio(){paso("¡Hola! ¿Qué necesitas?");boton("Reservar turno",servicio);boton("Cancelar o cambiar",cambiar)}
+function servicio(){paso("¿Qué te vas a hacer?",inicio);for(const [n,p] of Object.entries(SERVICIOS)){const b=boton("",()=>dia(n));b.className="serv";for(const t of [n,p+" CUP"]){const c=document.createElement("span");c.textContent=t;b.append(c)}}}
+function dia(s){paso("¿Qué día?",servicio);dias().forEach(d=>{boton(d.t,()=>hora(s,d)).disabled=!HORAS.some(h=>libre(d.iso,h))})}
+function hora(s,d){paso(`Horas para el ${d.t}. Las tachadas no están disponibles.`,()=>dia(s));HORAS.forEach(h=>{boton(h,()=>nombre(s,d,h)).disabled=!libre(d.iso,h)})}
+function nombre(s,d,h){paso("¿Cuál es tu nombre?",()=>hora(s,d));const i=document.createElement("input");i.placeholder="Tu nombre";i.setAttribute("aria-label","Tu nombre");op.append(i);boton("Continuar",()=>{const n=i.value.trim();if(n)resumen(s,d,h,n);else i.focus()})}
+function resumen(s,d,h,n){paso(`Revisa tu turno:\nNombre: ${n}\nServicio: ${s}\nDía: ${d.t}\nHora: ${h}\nTotal: ${SERVICIOS[s]} CUP`,()=>nombre(s,d,h));const o=document.createElement("div");o.className="ojo";o.innerHTML="<b>⚠️ ¡OJO!</b>Esto es una solicitud. Tu turno queda reservado cuando te confirme.";chat.append(o);enlace("Enviar por WhatsApp",`Hola, soy ${n}. Quiero un turno: ${s}, ${d.t} a las ${h}. Total: ${SERVICIOS[s]} CUP.`)}
+function cambiar(){paso("¿Qué quieres hacer con tu turno?",inicio);setTimeout(()=>{enlace("Cancelar mi turno","Hola, quiero cancelar mi turno. Mi nombre, día y hora son: ");enlace("Cambiar mi turno","Hola, quiero cambiar mi turno. Mi nombre, día y hora actual son: ")})}
+inicio();
+</script>
+</body>
+</html>
